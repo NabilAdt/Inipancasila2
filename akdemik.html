@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akademik - SMP Negeri 1 Nusantara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-bg {
+            background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(59, 130, 246, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .program-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        .program-card:hover::before {
+            left: 100%;
+        }
+        .stats-counter {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #3B82F6;
+        }
+        .curriculum-tab {
+            transition: all 0.3s ease;
+        }
+        .curriculum-tab.active {
+            background: #3B82F6;
+            color: white;
+        }
+        .curriculum-content {
+            display: none;
+        }
+        .curriculum-content.active {
+            display: block;
+        }
+        .teacher-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .teacher-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3B82F6, #8B5CF6, #EF4444);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        .teacher-card:hover::after {
+            transform: scaleX(1);
+        }
+        .achievement-badge {
+            position: relative;
+            overflow: hidden;
+        }
+        .achievement-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: rotate 3s linear infinite;
+        }
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+        .admin-panel {
+            display: none;
+        }
+        .admin-panel.active {
+            display: block;
+        }
+        .admin-section {
+            display: none;
+        }
+        .admin-section.active {
+            display: block;
+        }
+        .success-message {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .success-message.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        .success-message.hide {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        @media (max-width: 768px) {
+            .stats-counter {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-graduation-cap text-white text-xl"></i>
+                        </div>
+                        <span class="font-bold text-xl text-gray-800">SMP Negeri 1 Nusantara</span>
+                    </div>
+                </div>
+                <div class="hidden lg:flex items-center space-x-6">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition">Beranda</a>
+                    <div class="relative group">
+                        <button class="text-gray-700 hover:text-blue-600 font-medium flex items-center">
+                            Profil <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <a href="profil.html#about" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Tentang Sekolah</a>
+                            <a href="profil.html#vision" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Visi & Misi</a>
+                            <a href="profil.html#history" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Sejarah</a>
+                            <a href="profil.html#facilities" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Fasilitas</a>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <button class="text-gray-700 hover:text-blue-600 font-medium flex items-center">
+                            Akademik <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <a href="akdemik.html#programs" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Program Unggulan</a>
+                            <a href="akdemik.html#curriculum" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Kurikulum</a>
+                            <a href="akdemik.html#teachers" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Tenaga Pengajar</a>
+                            <a href="akdemik.html#achievements" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Prestasi</a>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <button class="text-gray-700 hover:text-blue-600 font-medium flex items-center">
+                            Siswa <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="absolute top-full left-0 mt-2 w-48 bg-white rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <a href="siswa.html#extracurricular" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Ekstrakurikuler</a>
+                            <a href="siswa.html#student-council" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">OSIS</a>
+                            <a href="siswa.html#alumni" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Alumni</a>
+                            <a href="siswa.html#gallery" class="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600">Galeri</a>
+                        </div>
+                    </div>
+                    <a href="berita.html#news" class="text-gray-700 hover:text-blue-600 font-medium transition">Berita</a>
+                    <a href="kontak.html#contact" class="text-gray-700 hover:text-blue-600 font-medium transition">Kontak</a>
+                    <button onclick="showLoginModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-cog mr-2"></i>Admin
+                    </button>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="lg:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-blue-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-1">
+                <a href="index.html" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded">Beranda</a>
+                <a href="profil.html" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded">Profil</a>
+                <a href="#programs" class="block px-3 py-2 text-blue-600 hover:bg-blue-50 rounded">Akademik</a>
+                <a href="siswa.html" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded">Siswa</a>
+                <a href="#facilities" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded">Fasilitas</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:bg-blue-50 rounded">Kontak</a>
+                <button onclick="showLoginModal()" class="block w-full text-left px-3 py-2 text-blue-600 hover:bg-blue-50 rounded">
+                    <i class="fas fa-cog mr-2"></i>Admin
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <!-- Hero Section -->
+        <section class="hero-bg pt-16 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+                <div class="text-center text-white">
+                    <h1 class="text-4xl lg:text-6xl font-bold mb-6" id="hero-title">
+                        Program Akademik
+                    </h1>
+                    <p class="text-xl mb-8 text-blue-100 max-w-3xl mx-auto" id="hero-subtitle">
+                        Mengembangkan potensi akademik siswa melalui program unggulan, kurikulum berkualitas, dan tenaga pengajar profesional untuk meraih prestasi terbaik
+                    </p>
+                    <nav class="flex justify-center space-x-2 text-sm">
+                        <a href="index.html" class="text-blue-200 hover:text-white">Beranda</a>
+                        <span class="text-blue-200">/</span>
+                        <span class="text-white">Akademik</span>
+                    </nav>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="stats-counter">15</div>
+                        <p class="text-gray-600 font-medium">Mata Pelajaran</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="stats-counter">48</div>
+                        <p class="text-gray-600 font-medium">Guru Profesional</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="stats-counter">95%</div>
+                        <p class="text-gray-600 font-medium">Tingkat Kelulusan</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="stats-counter">150+</div>
+                        <p class="text-gray-600 font-medium">Prestasi Akademik</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Program Unggulan Section -->
+        <section id="programs" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">Program Unggulan</h2>
+                    <p class="text-xl text-gray-600">Program-program khusus untuk mengembangkan potensi siswa secara optimal</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="program-card bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-8 text-white card-hover">
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-calculator text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Kelas Olimpiade</h3>
+                        <p class="text-blue-100 mb-6">Program khusus untuk siswa berbakat dalam bidang Matematika, IPA, dan IPS dengan pembinaan intensif untuk kompetisi tingkat nasional.</p>
+                        <div class="space-y-2 text-blue-100">
+                            <div><i class="fas fa-check mr-2"></i>Pembinaan Matematika</div>
+                            <div><i class="fas fa-check mr-2"></i>Olimpiade Sains</div>
+                            <div><i class="fas fa-check mr-2"></i>Kompetisi IPS</div>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-8 text-white card-hover">
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-globe text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Bilingual Class</h3>
+                        <p class="text-green-100 mb-6">Kelas dengan pembelajaran dwi bahasa (Indonesia-Inggris) untuk mempersiapkan siswa menghadapi tantangan global.</p>
+                        <div class="space-y-2 text-green-100">
+                            <div><i class="fas fa-check mr-2"></i>Native Speaker</div>
+                            <div><i class="fas fa-check mr-2"></i>TOEFL Preparation</div>
+                            <div><i class="fas fa-check mr-2"></i>International Curriculum</div>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-8 text-white card-hover">
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-laptop-code text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">IT & Coding</h3>
+                        <p class="text-purple-100 mb-6">Program pembelajaran teknologi informasi dan pemrograman untuk mempersiapkan siswa di era digital.</p>
+                        <div class="space-y-2 text-purple-100">
+                            <div><i class="fas fa-check mr-2"></i>Web Development</div>
+                            <div><i class="fas fa-check mr-2"></i>Mobile App</div>
+                            <div><i class="fas fa-check mr-2"></i>Robotika</div>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-2xl p-8 text-white card-hover">
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-paint-brush text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Seni & Kreativitas</h3>
+                        <p class="text-yellow-100 mb-6">Mengembangkan bakat seni siswa melalui berbagai program kreatif dan kompetisi seni tingkat nasional.</p>
+                        <div class="space-y-2 text-yellow-100">
+                            <div><i class="fas fa-check mr-2"></i>Seni Rupa</div>
+                            <div><i class="fas fa-check mr-2"></i>Musik & Tari</div>
+                            <div><i class="fas fa-check mr-2"></i>Teater & Drama</div>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card bg-gradient-to-br from-red-500 to-red-600 rounded-2xl p-8 text-white card-hover">
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-running text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Olahraga Prestasi</h3>
+                        <p class="text-red-100 mb-6">Pembinaan atlet muda berbakat dalam berbagai cabang olahraga dengan fasilitas dan pelatih profesional.</p>
+                        <div class="space-y-2 text-red-100">
+                            <div><i class="fas fa-check mr-2"></i>Basket & Voli</div>
+                            <div><i class="fas fa-check mr-2"></i>Badminton</div>
+                            <div><i class="fas fa-check mr-2"></i>Atletik</div>
+                        </div>
+                    </div>
+                    
+                    <div class="program-card bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl p-8 text-white card-hover">
+                        <div class="w-16 h-16 bg-white bg-opacity-20 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-leaf text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Adiwiyata</h3>
+                        <p class="text-indigo-100 mb-6">Program pendidikan lingkungan hidup yang terintegrasi dalam pembelajaran untuk menciptakan generasi peduli lingkungan.</p>
+                        <div class="space-y-2 text-indigo-100">
+                            <div><i class="fas fa-check mr-2"></i>Green School</div>
+                            <div><i class="fas fa-check mr-2"></i>Eco Project</div>
+                            <div><i class="fas fa-check mr-2"></i>Sustainability</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kurikulum Section -->
+        <section id="curriculum" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">Kurikulum</h2>
+                    <p class="text-xl text-gray-600">Struktur kurikulum yang komprehensif dan sesuai standar nasional</p>
+                </div>
+                
+                <!-- Curriculum Tabs -->
+                <div class="flex justify-center mb-12">
+                    <div class="bg-gray-100 rounded-lg p-1 flex">
+                        <button onclick="showCurriculumTab('kelas7')" class="curriculum-tab active px-6 py-3 rounded-lg font-semibold">Kelas VII</button>
+                        <button onclick="showCurriculumTab('kelas8')" class="curriculum-tab px-6 py-3 rounded-lg font-semibold">Kelas VIII</button>
+                        <button onclick="showCurriculumTab('kelas9')" class="curriculum-tab px-6 py-3 rounded-lg font-semibold">Kelas IX</button>
+                    </div>
+                </div>
+
+                <!-- Curriculum Content -->
+                <div id="curriculum-kelas7" class="curriculum-content active">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 mb-8">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-6 text-center">Mata Pelajaran Kelas VII</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-book text-blue-600 mr-3"></i>
+                                    <span class="font-semibold">Pendidikan Agama</span>
+                                </div>
+                                <p class="text-sm text-gray-600">3 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-flag text-red-600 mr-3"></i>
+                                    <span class="font-semibold">PKn</span>
+                                </div>
+                                <p class="text-sm text-gray-600">3 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-language text-green-600 mr-3"></i>
+                                    <span class="font-semibold">Bahasa Indonesia</span>
+                                </div>
+                                <p class="text-sm text-gray-600">6 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-globe text-purple-600 mr-3"></i>
+                                    <span class="font-semibold">Bahasa Inggris</span>
+                                </div>
+                                <p class="text-sm text-gray-600">4 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-calculator text-yellow-600 mr-3"></i>
+                                    <span class="font-semibold">Matematika</span>
+                                </div>
+                                <p class="text-sm text-gray-600">5 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-flask text-orange-600 mr-3"></i>
+                                    <span class="font-semibold">IPA</span>
+                                </div>
+                                <p class="text-sm text-gray-600">5 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-map text-teal-600 mr-3"></i>
+                                    <span class="font-semibold">IPS</span>
+                                </div>
+                                <p class="text-sm text-gray-600">4 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-paint-brush text-pink-600 mr-3"></i>
+                                    <span class="font-semibold">Seni Budaya</span>
+                                </div>
+                                <p class="text-sm text-gray-600">3 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-running text-indigo-600 mr-3"></i>
+                                    <span class="font-semibold">PJOK</span>
+                                </div>
+                                <p class="text-sm text-gray-600">3 jam/minggu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="curriculum-kelas8" class="curriculum-content">
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 mb-8">
+                        <h3 class="text-2xl font-bold text-green-800 mb-6 text-center">Mata Pelajaran Kelas VIII</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-book text-blue-600 mr-3"></i>
+                                    <span class="font-semibold">Pendidikan Agama</span>
+                                </div>
+                                <p class="text-sm text-gray-600">3 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-flag text-red-600 mr-3"></i>
+                                    <span class="font-semibold">PKn</span>
+                                </div>
+                                <p class="text-sm text-gray-600">3 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-language text-green-600 mr-3"></i>
+                                    <span class="font-semibold">Bahasa Indonesia</span>
+                                </div>
+                                <p class="text-sm text-gray-600">6 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-globe text-purple-600 mr-3"></i>
+                                    <span class="font-semibold">Bahasa Inggris</span>
+                                </div>
+                                <p class="text-sm text-gray-600">4 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-calculator text-yellow-600 mr-3"></i>
+                                    <span class="font-semibold">Matematika</span>
+                                </div>
+                                <p class="text-sm text-gray-600">5 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-flask text-orange-600 mr-3"></i>
+                                    <span class="font-semibold">IPA</span>
+                                </div>
+                                <p class="text-sm text-gray-600">5 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-map text-teal-600 mr-3"></i>
+                                    <span class="font-semibold">IPS</span>
+                                </div>
+                                <p class="text-sm text-gray-600">4 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-paint-brush text-pink-600 mr-3"></i>
+                                    <span class="font-semibold">Seni Budaya</span>
+                                </div>
+                                <p class="text-sm text-gray-600">3 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-running text-indigo-600 mr-3"></i>
+                                    <span class="font-semibold">PJOK</span>
+                                </div>
+                                <p class="text-sm text-gray-600">3 jam/minggu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="curriculum-kelas9" class="curriculum-content">
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 mb-8">
+                        <h3 class="text-2xl font-bold text-purple-800 mb-6 text-center">Mata Pelajaran Kelas IX</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-book text-blue-600 mr-3"></i>
+                                    <span class="font-semibold">Pendidikan Agama</span>
+                                </div>
+                                <p class="text-sm text-gray-600">3 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-flag text-red-600 mr-3"></i>
+                                    <span class="font-semibold">PKn</span>
+                                </div>
+                                <p class="text-sm text-gray-600">3 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-language text-green-600 mr-3"></i>
+                                    <span class="font-semibold">Bahasa Indonesia</span>
+                                </div>
+                                <p class="text-sm text-gray-600">6 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-globe text-purple-600 mr-3"></i>
+                                    <span class="font-semibold">Bahasa Inggris</span>
+                                </div>
+                                <p class="text-sm text-gray-600">4 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-calculator text-yellow-600 mr-3"></i>
+                                    <span class="font-semibold">Matematika</span>
+                                </div>
+                                <p class="text-sm text-gray-600">5 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-flask text-orange-600 mr-3"></i>
+                                    <span class="font-semibold">IPA</span>
+                                </div>
+                                <p class="text-sm text-gray-600">5 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-map text-teal-600 mr-3"></i>
+                                    <span class="font-semibold">IPS</span>
+                                </div>
+                                <p class="text-sm text-gray-600">4 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-paint-brush text-pink-600 mr-3"></i>
+                                    <span class="font-semibold">Seni Budaya</span>
+                                </div>
+                                <p class="text-sm text-gray-600">3 jam/minggu</p>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center mb-2">
+                                    <i class="fas fa-running text-indigo-600 mr-3"></i>
+                                    <span class="font-semibold">PJOK</span>
+                                </div>
+                                <p class="text-sm text-gray-600">3 jam/minggu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tenaga Pengajar Section -->
+        <section id="teachers" class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">Tenaga Pengajar</h2>
+                    <p class="text-xl text-gray-600">Guru-guru profesional dan berpengalaman yang siap membimbing siswa meraih prestasi terbaik</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="teacher-card bg-white rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-6">
+                            <div class="w-24 h-24 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-user-tie text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Dr. Ahmad Wijaya, M.Pd</h3>
+                            <p class="text-blue-600 font-medium">Kepala Sekolah</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-graduation-cap mr-3 text-blue-500"></i>
+                                <span>S3 Manajemen Pendidikan</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-calendar mr-3 text-green-500"></i>
+                                <span>20 tahun pengalaman</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-award mr-3 text-yellow-500"></i>
+                                <span>Guru Berprestasi Nasional</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-card bg-white rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-6">
+                            <div class="w-24 h-24 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-calculator text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Siti Nurhaliza, S.Pd</h3>
+                            <p class="text-green-600 font-medium">Guru Matematika</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-graduation-cap mr-3 text-blue-500"></i>
+                                <span>S1 Pendidikan Matematika</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-calendar mr-3 text-green-500"></i>
+                                <span>15 tahun pengalaman</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-trophy mr-3 text-yellow-500"></i>
+                                <span>Pembina Olimpiade Matematika</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-card bg-white rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-6">
+                            <div class="w-24 h-24 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-flask text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Budi Santoso, M.Si</h3>
+                            <p class="text-purple-600 font-medium">Guru IPA</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-graduation-cap mr-3 text-blue-500"></i>
+                                <span>S2 Biologi</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-calendar mr-3 text-green-500"></i>
+                                <span>12 tahun pengalaman</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-microscope mr-3 text-yellow-500"></i>
+                                <span>Spesialis Laboratorium</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-card bg-white rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-6">
+                            <div class="w-24 h-24 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-language text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Rina Kartika, S.Pd</h3>
+                            <p class="text-yellow-600 font-medium">Guru Bahasa Indonesia</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-graduation-cap mr-3 text-blue-500"></i>
+                                <span>S1 Bahasa Indonesia</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-calendar mr-3 text-green-500"></i>
+                                <span>10 tahun pengalaman</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-pen mr-3 text-yellow-500"></i>
+                                <span>Pembina Jurnalistik</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-card bg-white rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-6">
+                            <div class="w-24 h-24 bg-gradient-to-br from-red-500 to-red-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-globe text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">John Smith, M.A</h3>
+                            <p class="text-red-600 font-medium">Guru Bahasa Inggris</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-graduation-cap mr-3 text-blue-500"></i>
+                                <span>M.A English Literature</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-calendar mr-3 text-green-500"></i>
+                                <span>8 tahun pengalaman</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-certificate mr-3 text-yellow-500"></i>
+                                <span>Native Speaker</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="teacher-card bg-white rounded-2xl p-6 shadow-lg card-hover">
+                        <div class="text-center mb-6">
+                            <div class="w-24 h-24 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-map text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Drs. Hendra Kusuma</h3>
+                            <p class="text-indigo-600 font-medium">Guru IPS</p>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-graduation-cap mr-3 text-blue-500"></i>
+                                <span>S1 Pendidikan Sejarah</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-calendar mr-3 text-green-500"></i>
+                                <span>18 tahun pengalaman</span>
+                            </div>
+                            <div class="flex items-center text-gray-600">
+                                <i class="fas fa-book mr-3 text-yellow-500"></i>
+                                <span>Penulis Buku Sejarah</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prestasi Section -->
+        <section id="achievements" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-4">Prestasi Akademik</h2>
+                    <p class="text-xl text-gray-600">Berbagai pencapaian membanggakan yang diraih siswa-siswi SMP Negeri 1 Nusantara</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="achievement-badge bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-2xl p-6 text-white card-hover">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-trophy text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Juara 1</h3>
+                            <p class="text-yellow-100 mb-4">Olimpiade Matematika Nasional 2024</p>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-3">
+                                <p class="text-sm font-medium">Andi Pratama - Kelas IX</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-badge bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white card-hover">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-medal text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Juara 2</h3>
+                            <p class="text-blue-100 mb-4">Lomba Karya Tulis Ilmiah Provinsi 2024</p>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-3">
+                                <p class="text-sm font-medium">Sari Dewi - Kelas VIII</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-badge bg-gradient-to-br from-green-500 to-green-600 rounded-2xl p-6 text-white card-hover">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-star text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Juara 1</h3>
+                            <p class="text-green-100 mb-4">Festival Sains Nasional 2024</p>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-3">
+                                <p class="text-sm font-medium">Tim Robotika SMPN 1</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-badge bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-6 text-white card-hover">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-award text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Juara 3</h3>
+                            <p class="text-purple-100 mb-4">Olimpiade IPA Nasional 2024</p>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-3">
+                                <p class="text-sm font-medium">Budi Setiawan - Kelas IX</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-badge bg-gradient-to-br from-red-500 to-red-600 rounded-2xl p-6 text-white card-hover">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-globe text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Juara 1</h3>
+                            <p class="text-red-100 mb-4">English Speech Contest Regional 2024</p>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-3">
+                                <p class="text-sm font-medium">Maya Sari - Kelas VIII</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-badge bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl p-6 text-white card-hover">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-paint-brush text-white text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">Juara 2</h3>
+                            <p class="text-indigo-100 mb-4">Lomba Seni Lukis Nasional 2024</p>
+                            <div class="bg-white bg-opacity-20 rounded-lg p-3">
+                                <p class="text-sm font-medium">Rina Putri - Kelas VII</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 z-50 hidden flex items-center justify-center">
+        <div class="bg-white rounded-2xl p-8 max-w-md w-full mx-4 shadow-2xl">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-lock text-blue-600 text-2xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">Login Admin</h2>
+                <p class="text-gray-600 mt-2">Masukkan kredensial untuk mengakses panel admin</p>
+            </div>
+            
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input type="text" id="login-username" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Masukkan username" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="login-password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Masukkan password" required>
+                </div>
+                <div id="login-error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    <span>Username atau password salah!</span>
+                </div>
+                <div class="flex gap-3 pt-4">
+                    <button type="submit" class="flex-1 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Masuk
+                    </button>
+                    <button type="button" onclick="hideLoginModal()" class="flex-1 bg-gray-500 text-white py-3 rounded-lg font-semibold hover:bg-gray-600 transition">
+                        Batal
+                    </button>
+                </div>
+            </form>
+            
+            <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                <p class="text-sm text-blue-800 font-medium mb-2">
+                    <i class="fas fa-info-circle mr-2"></i>Demo Kredensial:
+                </p>
+                <p class="text-sm text-blue-700">
+                    <strong>Username:</strong> admin<br>
+                    <strong>Password:</strong> admin123
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="admin-panel" class="admin-panel fixed inset-0 bg-gray-900 bg-opacity-50 z-50">
+        <div class="min-h-screen bg-white">
+            <!-- Admin Header -->
+            <div class="bg-blue-600 text-white p-4">
+                <div class="flex justify-between items-center">
+                    <h1 class="text-2xl font-bold">Panel Admin - Akademik</h1>
+                    <div class="flex gap-2">
+                        <span class="bg-blue-700 px-3 py-2 rounded text-sm">
+                            <i class="fas fa-user mr-2"></i>Admin
+                        </span>
+                        <button onclick="logoutAdmin()" class="bg-red-600 px-4 py-2 rounded hover:bg-red-700">
+                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Content -->
+            <div class="p-6">
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                    <!-- Sidebar -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <h3 class="font-bold text-gray-800 mb-4">Menu Admin</h3>
+                            <nav class="space-y-2">
+                                <button onclick="showAdminSection('hero')" class="admin-nav-btn w-full text-left px-3 py-2 rounded hover:bg-blue-100 text-gray-700 bg-blue-100">
+                                    <i class="fas fa-home mr-2"></i>Hero Section
+                                </button>
+                                <button onclick="showAdminSection('programs')" class="admin-nav-btn w-full text-left px-3 py-2 rounded hover:bg-blue-100 text-gray-700">
+                                    <i class="fas fa-star mr-2"></i>Program Unggulan
+                                </button>
+                                <button onclick="showAdminSection('curriculum')" class="admin-nav-btn w-full text-left px-3 py-2 rounded hover:bg-blue-100 text-gray-700">
+                                    <i class="fas fa-book mr-2"></i>Kurikulum
+                                </button>
+                                <button onclick="showAdminSection('teachers')" class="admin-nav-btn w-full text-left px-3 py-2 rounded hover:bg-blue-100 text-gray-700">
+                                    <i class="fas fa-chalkboard-teacher mr-2"></i>Tenaga Pengajar
+                                </button>
+                                <button onclick="showAdminSection('achievements')" class="admin-nav-btn w-full text-left px-3 py-2 rounded hover:bg-blue-100 text-gray-700">
+                                    <i class="fas fa-trophy mr-2"></i>Prestasi
+                                </button>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <!-- Main Admin Content -->
+                    <div class="lg:col-span-3">
+                        <!-- Hero Admin -->
+                        <div id="admin-hero" class="admin-section active">
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h2 class="text-xl font-bold mb-6">Edit Hero Section</h2>
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Judul Utama</label>
+                                        <input type="text" id="edit-hero-title" class="w-full px-3 py-2 border rounded-lg" value="Program Akademik">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Subtitle</label>
+                                        <textarea id="edit-hero-subtitle" class="w-full px-3 py-2 border rounded-lg" rows="3">Mengembangkan potensi akademik siswa melalui program unggulan, kurikulum berkualitas, dan tenaga pengajar profesional untuk meraih prestasi terbaik</textarea>
+                                    </div>
+                                    <button onclick="updateHero()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700">
+                                        Simpan Perubahan
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Other admin sections -->
+                        <div id="admin-programs" class="admin-section">
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h2 class="text-xl font-bold mb-6">Edit Program Unggulan</h2>
+                                <p class="text-gray-600">Panel admin untuk mengedit program unggulan akan tersedia di sini.</p>
+                            </div>
+                        </div>
+
+                        <div id="admin-curriculum" class="admin-section">
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h2 class="text-xl font-bold mb-6">Edit Kurikulum</h2>
+                                <p class="text-gray-600">Panel admin untuk mengedit kurikulum akan tersedia di sini.</p>
+                            </div>
+                        </div>
+
+                        <div id="admin-teachers" class="admin-section">
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h2 class="text-xl font-bold mb-6">Edit Tenaga Pengajar</h2>
+                                <p class="text-gray-600">Panel admin untuk mengedit data tenaga pengajar akan tersedia di sini.</p>
+                            </div>
+                        </div>
+
+                        <div id="admin-achievements" class="admin-section">
+                            <div class="bg-white rounded-lg shadow p-6">
+                                <h2 class="text-xl font-bold mb-6">Edit Prestasi</h2>
+                                <p class="text-gray-600">Panel admin untuk mengedit prestasi akan tersedia di sini.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="success-message" class="success-message fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 hide">
+        <div class="flex items-center">
+            <i class="fas fa-check-circle mr-2"></i>
+            <span id="success-text">Berhasil!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                            <i class="fas fa-graduation-cap text-white text-xl"></i>
+                        </div>
+                        <span class="font-bold text-xl">SMP Negeri 1 Nusantara</span>
+                    </div>
+                    <p class="text-gray-300 mb-4">Membangun generasi unggul dan berkarakter melalui pendidikan berkualitas.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-facebook text-xl"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Menu Cepat</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="index.html" class="hover:text-white">Beranda</a></li>
+                        <li><a href="#programs" class="hover:text-white">Program Unggulan</a></li>
+                        <li><a href="#curriculum" class="hover:text-white">Kurikulum</a></li>
+                        <li><a href="#teachers" class="hover:text-white">Tenaga Pengajar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Kontak</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><i class="fas fa-phone mr-2"></i>(021) 1234-5678</li>
+                        <li><i class="fas fa-envelope mr-2"></i>info@smpn1nusantara.sch.id</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Kota Nusantara</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 SMP Negeri 1 Nusantara. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let isLoggedIn = false;
+
+        // Admin credentials
+        const adminCredentials = {
+            username: 'admin',
+            password: 'admin123'
+        };
+
+        // Login Functions
+        function showLoginModal() {
+            document.getElementById('login-modal').classList.remove('hidden');
+            document.getElementById('login-username').focus();
+        }
+
+        function hideLoginModal() {
+            document.getElementById('login-modal').classList.add('hidden');
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                isLoggedIn = true;
+                hideLoginModal();
+                showAdminPanel();
+                showSuccessMessage('Login berhasil! Selamat datang di panel admin.');
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+                document.getElementById('login-password').value = '';
+                document.getElementById('login-password').focus();
+            }
+        }
+
+        function showAdminPanel() {
+            if (!isLoggedIn) {
+                showLoginModal();
+                return;
+            }
+            document.getElementById('admin-panel').classList.add('active');
+        }
+
+        function logoutAdmin() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                isLoggedIn = false;
+                document.getElementById('admin-panel').classList.remove('active');
+                showSuccessMessage('Logout berhasil!');
+            }
+        }
+
+        // Navigation Functions
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        function showAdminSection(section) {
+            if (!isLoggedIn) {
+                showLoginModal();
+                return;
+            }
+            
+            // Hide all admin sections
+            const sections = document.querySelectorAll('.admin-section');
+            sections.forEach(s => s.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById('admin-' + section).classList.add('active');
+            
+            // Update nav buttons
+            const navButtons = document.querySelectorAll('.admin-nav-btn');
+            navButtons.forEach(btn => btn.classList.remove('bg-blue-100'));
+            event.target.classList.add('bg-blue-100');
+        }
+
+        // Curriculum Tab Functions
+        function showCurriculumTab(kelas) {
+            // Hide all curriculum content
+            const contents = document.querySelectorAll('.curriculum-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Show selected content
+            document.getElementById('curriculum-' + kelas).classList.add('active');
+            
+            // Update tab buttons
+            const tabs = document.querySelectorAll('.curriculum-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Hero Section Functions
+        function updateHero() {
+            const title = document.getElementById('edit-hero-title').value;
+            const subtitle = document.getElementById('edit-hero-subtitle').value;
+            
+            document.getElementById('hero-title').textContent = title;
+            document.getElementById('hero-subtitle').textContent = subtitle;
+            
+            showSuccessMessage('Hero section berhasil diperbarui!');
+        }
+
+        // Success Message Function
+        function showSuccessMessage(message) {
+            const successMessage = document.getElementById('success-message');
+            const successText = document.getElementById('success-text');
+            
+            successText.textContent = message;
+            
+            // Remove hide class and add show class
+            successMessage.classList.remove('hide');
+            successMessage.classList.add('show');
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+                successMessage.classList.add('hide');
+            }, 3000);
+        }
+
+        // Smooth scrolling for anchor links
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('a[href^="#"]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9793f1ec348ffcee',t:'MTc1Njg4ODg1NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
